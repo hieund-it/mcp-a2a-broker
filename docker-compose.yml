@@ -1,0 +1,11 @@
+services:
+  broker:
+    build: .
+    ports:
+      - "${BROKER_PORT:-7860}:7860"
+    volumes:
+      - ./.bridge:/app/.bridge   # persist SQLite DB
+    environment:
+      - BROKER_DB_PATH=/app/.bridge/broker.db
+      - BROKER_API_KEY=${BROKER_API_KEY:-}
+
